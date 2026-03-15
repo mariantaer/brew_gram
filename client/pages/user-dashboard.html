@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BrewGram ☕</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>BrewGram ☕</h2>
+            </div>
+            <div class="nav-links">
+                <a href="menu.html" class="nav-link">
+                    <i class="fas fa-coffee"></i> Menu
+                </a>
+                <a href="cart.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                </a>
+                <a href="orders.html" class="nav-link">
+                    <i class="fas fa-list"></i> Orders
+                </a>
+                <a href="javascript:void(0)" onclick="logout()" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Dashboard Header -->
+        <section class="dashboard-header">
+            <div class="container">
+                <div class="dashboard-welcome">
+                    <h1>Welcome back, <span id="userName">Customer</span>!</h1>
+                    <p>Here's what's brewing for you today ☕</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalOrders">0</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="totalSpent">₱0</div>
+                            <div class="stat-label">Total Spent</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card accent">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="avgOrder">₱0</div>
+                            <div class="stat-label">Avg Order</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card info">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="loyaltyPoints">0</div>
+                            <div class="stat-label">Loyalty Points</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <section class="dashboard-main container">
+            <div class="dashboard-grid">
+                <!-- Recent Orders -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-history"></i> Recent Orders</h2>
+                        <a href="orders.html" class="btn btn-primary btn-sm">View All</a>
+                    </div>
+                    <div id="recentOrders" class="orders-list">
+                        <div class="empty-state">
+                            <i class="fas fa-coffee"></i>
+                            <p>No recent orders. Start brewing!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Settings -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-circle"></i> Profile Settings</h2>
+                    </div>
+                    <div class="profile-section">
+                        <div class="profile-info">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h3 id="profileName">John Doe</h3>
+                                <p id="profileEmail">john@example.com</p>
+                                <p id="memberSince">Member since Jan 2026</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Default Delivery Address</label>
+                            <textarea id="defaultAddress" rows="3" placeholder="Enter your delivery address..."></textarea>
+                        </div>
+
+                        <div class="profile-actions">
+                            <button id="updateAddressBtn" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Address
+                            </button>
+                            <button id="changePasswordBtn" class="btn btn-secondary">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dashboard-card full-width">
+                <div class="card-header">
+                    <h2><i class="fas fa-rocket"></i> Quick Actions</h2>
+                </div>
+                <div class="quick-actions-grid">
+                    <a href="menu.html" class="quick-action-card">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Shop Menu</span>
+                    </a>
+                    <a href="cart.html" class="quick-action-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>View Cart</span>
+                    </a>
+                    <button onclick="reorderLast()" class="quick-action-card reorder">
+                        <i class="fas fa-redo"></i>
+                        <span>Reorder Last</span>
+                    </button>
+                    <a href="orders.html" class="quick-action-card">
+                        <i class="fas fa-list"></i>
+                        <span>Track Orders</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> Change Password</h3>
+                <button class="modal-close" onclick="closePasswordModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="passwordForm" class="modal-form">
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input type="password" id="currentPassword" placeholder="Current password" required>
+                </div>
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock-open"></i>
+                    </div>
+                    <input type="password" id="newPassword" placeholder="New password" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closePasswordModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

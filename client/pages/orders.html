@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Brewgram</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">Brewgram</a>
+            <ul class="nav-links">
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="javascript:void(0)" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 2rem 20px;">
+        <h1>My Orders</h1>
+        <div id="ordersContainer" class="grid">
+            <div class="card">
+                <p>Loading orders...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        } else {
+            loadOrders();
+        }
+
+        async function loadOrders() {
+            try {
+                const orders = await api.getOrders();
+                const container = document.getElementById('ordersContainer');
+                
+                if (orders.length === 0) {
+                    container.innerHTML = '<div class="card"><p>No orders found. <a href="menu.html">Start shopping!</a></p></div>';
+                    return;
+                }
+                
+                container.innerHTML = orders.map(order => `
+                    <div class="card">
+                        <h3>Order #${order.id}</h3>
+                        <p><strong>Date:</strong> ${new Date(order.createdAt).toLocaleDateString()}</p>
+                        <p><strong>Total:</strong> ₱${order.total.toFixed(2)}</p>
+                        <p><strong>Status:</strong> 
+                            <span style="color: ${order.status === 'delivered' ? '#00b894' : '#f39c12'}; font-weight: bold;">
+                                ${order.status}
+                            </span>
+                        </p>
+                        <div style="margin-top: 1rem;">
+                            ${order.items.map(item => `
+                                <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
+                                    <strong>${item.name}</strong> x${item.quantity} - ₱${(item.price * item.quantity).toFixed(2)}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Failed to load orders:', error);
+                document.getElementById('ordersContainer').innerHTML = 
+                    '<div class="card"><p>Failed to load orders.</p></div>';
+            }
+        }
+    </script>
+</body>
+</html>

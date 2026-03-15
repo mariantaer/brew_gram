@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrewGram Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>BrewGram</h2>
+      </div>
+      <nav>
+        <ul>
+          <li class="active">🏠 Dashboard</li>
+          <li>📦 Orders</li>
+          <li>☕ Products</li>
+          <li>👥 Customers</li>
+          <li>📊 Reports</li>
+          <li>⚙ Settings</li>
+          <li>🚪 Logout</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <h1>Dashboard</h1>
+        <div class="header-right">
+          <input type="text" placeholder="Search..." class="search-bar">
+          <div class="notification">🔔</div>
+          <div class="profile">Admin ▼</div>
+        </div>
+      </header>
+
+      <!-- Metrics Cards -->
+      <div class="metrics-cards">
+        <div class="card">Total Orders<br><span>120</span></div>
+        <div class="card">Pending Orders<br><span>8</span></div>
+        <div class="card">Revenue<br><span>$2,350</span></div>
+        <div class="card">Low Stock<br><span>5</span></div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="table-section">
+        <h2>Recent Orders</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#ID</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>101</td>
+              <td>John</td>
+              <td>2</td>
+              <td>$350</td>
+              <td>Pending</td>
+              <td>Edit / Delete</td>
+            </tr>
+            <tr>
+              <td>102</td>
+              <td>Maria</td>
+              <td>1</td>
+              <td>$150</td>
+              <td>Completed</td>
+              <td>Edit / Delete</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+</body>
+</html>

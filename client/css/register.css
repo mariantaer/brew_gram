@@ -1,0 +1,328 @@
+/* Register Page - BrewGram UI */
+.auth-page {
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--coffee-black) 100%);
+    min-height: 170vh;
+    display: flex;
+    align-items: center;       /* vertical centering */
+    justify-content: center;   /* horizontal centering */
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Floating Coffee Beans for Register Page */
+.auth-page::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: url('../img/coffee-beans.png') repeat;
+    opacity: 0.15;
+}
+
+/* Container */
+.auth-container {
+    display: flex;
+    flex-direction: row;       /* desktop: card + illustration side by side */
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    position: relative;
+    z-index: 2;
+    padding: 30px 20px;                /* remove padding that breaks vertical centering */
+    max-width: 1000px;         /* optional, keeps container from being too wide */
+    width: 100%;
+}
+
+/* Auth Card */
+.auth-card {
+    background: rgba(10, 10, 10, 0.85);
+    border-radius: 24px;
+    padding: 3rem;
+    max-width: 420px;
+    width: 100%;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 165, 116, 0.2);
+    color: var(--text-light);
+    position: relative;
+}
+
+/* Header */
+.auth-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.auth-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--accent-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: var(--coffee-black);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.auth-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark-cream);
+    margin-bottom: 0.5rem;
+}
+
+.auth-header p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+/* Form */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dark-gold);
+    font-size: 1.1rem;
+    z-index: 2;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1.25rem 1.25rem 1.25rem 3rem; /* icon space */
+    border: 2px solid rgba(212, 165, 116, 0.2);
+    border-radius: 12px;
+    font-size: 1rem;
+    background: rgba(26, 26, 26, 0.8);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--dark-gold);
+    background: rgba(40, 40, 40, 0.9);
+    box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+    transform: translateY(-2px);
+}
+
+.form-group label {
+    position: absolute;
+    left: 3rem;
+    top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* Checkbox & Options */
+.form-options {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 1rem 0;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.checkbox-container input {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--dark-gold);
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.checkbox-container input:checked + .checkmark {
+    background: var(--dark-gold);
+    border-color: var(--dark-gold);
+}
+
+.checkbox-container input:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    font-size: 12px;
+    color: var(--coffee-black);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Buttons */
+.auth-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Footer */
+.auth-footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(212, 165, 116, 0.2);
+}
+
+.auth-footer a {
+    color: var(--dark-gold);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* OTP Section */
+.otp-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(212, 165, 116, 0.2);
+}
+
+.otp-inputs {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.otp-input {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    text-align: center;
+    border: 2px solid rgba(212, 165, 116, 0.2);
+    border-radius: 12px;
+    background: rgba(26, 26, 26, 0.8);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.otp-input:focus {
+    border-color: var(--dark-gold);
+    box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+    outline: none;
+}
+
+/* Auth Illustration */
+.auth-illustration {
+    flex: 1;
+    text-align: center;
+    opacity: 0.7;
+    color: var(--text-light);
+}
+
+.coffee-steam {
+    font-size: 8rem;
+    color: var(--dark-gold);
+    margin-bottom: 2rem;
+    animation: steam 3s ease-in-out infinite;
+}
+
+@keyframes steam {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.05) rotate(2deg); }
+}
+
+.auth-illustration h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: var(--accent-gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-illustration p {
+    font-size: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .auth-container {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 0 20px; /* keep centered without extra top/bottom spacing */
+    }
+
+    .auth-card {
+        max-width: 100%;
+        padding: 2rem;
+    }
+
+    .otp-inputs {
+        gap: 0.4rem;
+        flex-wrap: nowrap;   /* still one row */
+    }
+
+    .otp-input {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+        flex: 0 0 42px;
+    }
+
+    .coffee-steam {
+        font-size: 6rem;
+    }
+
+    /* OTP Inputs - Always One Row */
+    .otp-inputs {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.8rem;
+        margin: 0 auto 2rem auto;
+        width: 100%;
+        flex-wrap: nowrap;      /* prevents wrapping */
+    }
+
+    /* OTP Box */
+    .otp-input {
+        width: 55px;
+        height: 55px;
+        font-size: 1.4rem;
+        text-align: center;
+        border: 2px solid rgba(212,165,116,0.2);
+        border-radius: 12px;
+        background: rgba(26,26,26,0.8);
+        color: var(--text-light);
+        transition: all 0.3s ease;
+        flex: 0 0 55px;         /* prevents shrinking */
+    }
+
+    /* Focus */
+    .otp-input:focus {
+        border-color: var(--dark-gold);
+        box-shadow: 0 0 0 3px rgba(212,165,116,0.2);
+        outline: none;
+    }
+}
